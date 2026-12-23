@@ -41,6 +41,7 @@ Pervane 3 palalı. Çapı (2,3 m), motorların yeri ve kesit ölçüleri yayıml
 | 7_pervane_sol, 8_pervane_sag | 3 palalı pervaneler | göbek arkası |
 | 9_askilar | iki askı şeridi (tek dosyada iki cisim) | düz yüz |
 | 10_stand | taban ve ayak | alt yüz |
+| 11_govde_kamalari | iki gövde kaması (tek dosyada iki cisim) | yan yüz |
 
 Parçalar STL içinde baskı yönünde durur, döndürmeyin. Kuyruk kolları yan yatık basılır, katmanlar kol boyunca gider.
 
@@ -57,14 +58,15 @@ Fotoğraflarda seçilenler sadeleştirilerek işlendi: kanat üstünde oval ve k
 
 ## Geçmeler
 
-Bütün geçmelerde her yanda 0,13 mm boşluk var. Sol ve sağ parçaların dilleri farklıdır, yanlış tarafa oturmaz.
+Bütün geçmelerde her yanda 0,13 mm boşluk var. Sol ve sağ parçaların dilleri farklıdır, yanlış tarafa oturmaz. Pervane yuvaları simetriktir, iki pervane yer değiştirebilir.
 
 | Yer | Biçim |
 |---|---|
+| Gövde yarıları | iki ayrı kama, bir köşesi pahlı; öndeki 2,4 x 2,0 mm, arkadaki 2,0 x 2,0 mm, her yarıya 1,5 mm girer |
 | Gövde - kanat | iki yassı dil, öndeki uzun ve köşesi pahlı; iki yuva arasında 0,6 mm duvar |
 | Sol motor - kanat | 2,6 mm kalın, 4,7 mm uzun dil |
 | Sağ motor - kanat | 2,0 mm kalın, 5,3 mm uzun dil |
-| Pervaneler | altı 45 derece pahlı pim; solda 1,8 x 1,6 mm, sağda 2,3 x 1,0 mm |
+| Pervaneler | içe bakan yanı 45 derece pahlı pim, 2,2 x 1,4 mm, boyu 1,2 mm, uca doğru 1,0 mm'ye iner |
 | Yatay kuyruk | dikey kuyruktan geçen yassı diller; solda uzun, sağda kısa |
 | Askı şeritleri | kanat altındaki sığ yuva, bir köşesi pahlı |
 | Stand | gövde altına giren köşesi pahlı dil, ağırlık merkezinin altında |
@@ -75,7 +77,7 @@ Kanat, kuyruk dili ve stand yuvalarının ağzında 0,3 mm pah var. Pervane yuva
 
 ## Montaj sırası
 
-1. İki gövde yarısını düz yüzlerinden yapıştırın.
+1. Kamaları bir gövde yarısının yuvalarına yapıştırın (geniş olan öne, pahlı köşeler öne ve yukarı), öteki yarıyı üstüne kapatıp yapıştırın.
 2. Kanadı üstten gövdedeki iki dile oturtun.
 3. Askı şeritlerini kanadın altındaki yuvalara yapıştırın.
 4. Yatay kuyruğu iki kolun arasına takın (önce bir kola, sonra ötekini karşıdan).

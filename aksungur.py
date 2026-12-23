@@ -279,11 +279,11 @@ def kdil_y(k):
 
 # pervane pimi: motor on yuzunden one; ic tarafi 45 derece (desteksiz)
 XP0, ZP = X(2.50), m_(ZN)
-PL = 1.3
+PL = 1.2
 
 
 def pim_xy(k, pay=0.0):
-    wy, wz = (0.9, 0.8) if k > 0 else (1.15, 0.5)
+    wy, wz = 1.09, 0.7          # 1,4 mm kalin; gobek cidari en az 0,6 kaliyor
     y = k*m_(YN)
     pts = [(XP0 - .4, y - k*wy), (XP0, y - k*wy), (XP0 + PL, y - k*(wy - PL)), (XP0 + PL, y + k*wy),
            (XP0 - .4, y + k*wy)]
@@ -426,9 +426,20 @@ for x, y0, y1, r in tekerler:
 GL = GOVDE ^ box([-BUYUK, 0, -BUYUK], [BUYUK, BUYUK, BUYUK])
 GR = (GOVDE ^ box([-BUYUK, -BUYUK, -BUYUK], [BUYUK, 0, BUYUK])) + BT
 
+# govde yarilarini hizalayan iki ayri kama (kesim yuzunde; bir kosesi pahli, boylari farkli)
+KD = 1.5                                    # her yariya giren boy
+KAMALAR = []
+for s_, z_, w, h in ((1.60, 1.65, 2.4, 2.0), (5.40, 1.50, 2.0, 2.0)):
+    x, z, a, b = X(s_), m_(z_), w/2, h/2
+    pts = [(x - a, z - b), (x + a, z - b), (x + a, z + b - .8), (x + a - .8, z + b), (x - a, z + b)]
+    GL -= yuva(pts, 0, KD, agiz=(1, 0, 1))
+    GR -= yuva(pts, -KD, 0, agiz=(1, 0, -1))
+    KAMALAR.append(prism_xz(pts, -KD + .1, KD - .1))
+KAMA = union(KAMALAR)
+
 P = {"1_govde_sol": GL, "2_govde_sag": GR, "3_kanat": KANAT, "4_motor_kol_sol": KOL_M[1],
      "5_motor_kol_sag": KOL_M[-1], "6_yatay_kuyruk": STAB, "7_pervane_sol": PERV[1], "8_pervane_sag": PERV[-1],
-     "9_askilar": ASKI, "10_stand": STAND}
+     "9_askilar": ASKI, "10_stand": STAND, "11_govde_kamalari": KAMA}
 
 # ------------------------------------------------------------ boya
 GRI, ACIK, KOYU, SIYAH, BEYAZ, KIRMIZI, ANTRASIT = "gri", "acik", "koyu", "siyah", "beyaz", "kirmizi", "antrasit"
@@ -510,6 +521,7 @@ for ad, k in (("7_pervane_sol", 1), ("8_pervane_sag", -1)):
     uc = box([-BUYUK]*3, [BUYUK]*3) - cyl((-BUYUK, k*m_(YN), ZP), (BUYUK, k*m_(YN), ZP), RP - 1.3)
     P_boya[ad] = [(SIYAH, None), (BEYAZ, gobek), (BEYAZ, uc)]
 P_boya["9_askilar"] = [(GRI, None), (KOYU, box([-BUYUK, -BUYUK, -BUYUK], [BUYUK, BUYUK, m_(ZB) - .05]))]
+P_boya["11_govde_kamalari"] = [(GRI, None)]
 P_boya["10_stand"] = [(ANTRASIT, None),
                       (BEYAZ, box([-BUYUK, -BUYUK, ZEM - TH - 1], [BUYUK, -TW/2 - .02, ZEM - .2]))]
 
@@ -518,13 +530,15 @@ I = np.eye(3)
 Rx, Ry = (lambda a: rot((1, 0, 0), a)), (lambda a: rot((0, 1, 0), a))
 orient = {"1_govde_sol": Rx(90), "2_govde_sag": Rx(-90), "3_kanat": I, "4_motor_kol_sol": Rx(90),
           "5_motor_kol_sag": Rx(-90), "6_yatay_kuyruk": I, "7_pervane_sol": Ry(-90), "8_pervane_sag": Ry(-90),
-          "9_askilar": [Rx(180), Rx(180)], "10_stand": I}
+          "9_askilar": [Rx(180), Rx(180)], "10_stand": I, "11_govde_kamalari": [I, I]}
 patlat = {"1_govde_sol": [0, 14, -14], "2_govde_sag": [0, -14, -14], "3_kanat": [0, 0, 20],
           "4_motor_kol_sol": [-6, 30, -4], "5_motor_kol_sag": [-6, -30, -4], "6_yatay_kuyruk": [-6, 0, -4],
-          "7_pervane_sol": [22, 30, -4], "8_pervane_sag": [22, -30, -4], "9_askilar": [0, 0, 6], "10_stand": [0, 0, -44]}
+          "7_pervane_sol": [22, 30, -4], "8_pervane_sag": [22, -30, -4], "9_askilar": [0, 0, 6], "10_stand": [0, 0, -44],
+          "11_govde_kamalari": [0, 0, -14]}
 # montaj kesitleri: (baslik, merkez, kesit normali, yataydaki eksen, yari boy, [pimli, soketliler...])
 ex, ey, ez = (1, 0, 0), (0, 1, 0), (0, 0, 1)
 kesitler = [
+    ("gövde kaması (üstten)", (X(1.60), 0.0, m_(1.65)), ez, ex, 5, ["11_govde_kamalari", "1_govde_sol", "2_govde_sag"]),
     ("gövde dili - kanat (yan)", (X(4.3), .5, m_(ZB)), ey, ex, 9, ["1_govde_sol", "3_kanat"]),
     ("sol motor dili - kanat", (X(4.0), m_(YI) + 1.0, m_(ZB)), ey, ex, 9, ["4_motor_kol_sol", "3_kanat"]),
     ("sağ motor dili - kanat", (X(4.3), -m_(YI) - 1.0, m_(ZB)), ey, ex, 9, ["5_motor_kol_sag", "3_kanat"]),
