@@ -53,7 +53,7 @@ Parçalar STL içinde baskı yönünde durur, döndürmeyin. Kuyruk kolları yan
 
 ## Yüzey ayrıntıları
 
-Fotoğraflarda seçilenler sadeleştirilerek işlendi: kanat üstünde oval ve kare kapaklar, flap ve kanatçık çizgileri, menteşe çıkıntıları, burun radomunda iki küçük kapak, gövde yanlarında panel çizgileri, radomun arkasında küçük pala anten, arka gövdenin üstünde iki havalandırma, motorda çene ağzı ve çerçeveli egzoz, dümen ve irtifa dümeni çizgileri. Kuyruk numarası TCB884 gövdenin iki yanına 0,3 mm oyuktur, boyarken oyuğu takip edin.
+Fotoğraflarda seçilenler sadeleştirilerek işlendi: kanat üstünde oval ve kare kapaklar, flap ve kanatçık çizgileri, menteşe çıkıntıları, burun radomunda iki küçük kapak, gövde yanlarında panel çizgileri, radomun arkasında küçük pala anten, arka gövdenin üstünde iki havalandırma, motorda çene ağzı ve çerçeveli egzoz, dümen ve irtifa dümeni çizgileri. Kuyruk numarası TCB884 (harf yüksekliği 0,85 mm), pervane hizasındaki kırmızı PROPELLER şeridi, iki ok ve TEHLİKE / DANGER yazıları (0,4-0,75 mm) yalnız renkli dosyalardadır; bu boylar FDM ile basılmaz. Teker göbekleri renkli dosyada beyazdır.
 
 ## Geçmeler
 
@@ -61,7 +61,7 @@ Bütün geçmelerde her yanda 0,13 mm boşluk var. Sol ve sağ parçaların dill
 
 | Yer | Biçim |
 |---|---|
-| Gövde - kanat | iki yassı dil, öndeki uzun ve köşesi pahlı |
+| Gövde - kanat | iki yassı dil, öndeki uzun ve köşesi pahlı; iki yuva arasında 0,6 mm duvar |
 | Sol motor - kanat | 2,6 mm kalın, 4,7 mm uzun dil |
 | Sağ motor - kanat | 2,0 mm kalın, 5,3 mm uzun dil |
 | Pervaneler | altı 45 derece pahlı pim; solda 1,8 x 1,6 mm, sağda 2,3 x 1,0 mm |
@@ -83,7 +83,7 @@ Kanat, kuyruk dili ve stand yuvalarının ağzında 0,3 mm pah var. Pervane yuva
 6. Pervaneleri motorların önüne takın.
 7. Uçağı standa oturtun: ayaktaki dil gövde altına girer, tekerler yuvalarına.
 
-Geçmeler sıkı gelirse dili hafifçe zımparalayın. Kollar, askılar ve gövde yarıları için bir damla yapıştırıcı kullanın.
+Geçmeler sıkı gelirse dili hafifçe zımparalayın. Kollar, askılar ve gövde yarıları için bir damla yapıştırıcı kullanın. Pervaneleri de yapıştırın: pim yalnız yerini gösterir, yapıştırılmazsa düşer.
 
 ![parçalar](render_parcalar.png)
 
@@ -97,10 +97,10 @@ Geçmeler sıkı gelirse dili hafifçe zımparalayın. Kollar, askılar ve gövd
 - Askı sayısı (kanat başına 3) pist fotoğrafından alındı, aralıkları tahmindir. Gerçek askılar ayrı parçalardır; burada düz bir şerit kanat altına gömülür.
 - Burun takımı baskı için merkezden 0,7 mm sağdadır. İniş takımı kapakları yapılmadı.
 - Test uçuşu fotoğraflarındaki uzun burun çubuğu yapılmadı, envanterdeki uçakta görünmüyor.
-- Panel çizgileri, kapakların yeri ve gövdedeki küçük uyarı işaretleri sadeleştirildi. "TEHLİKE" yazıları okunacak büyüklükte olmadığı için yalnız ok olarak boyandı.
+- Panel çizgileri, kapakların yeri ve gövdedeki küçük uyarı işaretleri sadeleştirildi. Uyarı yazılarının ve okların boyu ile yeri fotoğraftan göz kararıdır.
 - TCB884 fotoğrafı küçük çözünürlüklüdür; numaranın ve kokardın tam yeri yaklaşık.
 - Yeni eklenen kapak, anten, havalandırma ve menteşelerin ölçüsü ve tam yeri göz kararıdır.
-- TCB884 okunabilsin diye gerçeğinden büyük tutuldu (2,3 mm, ölçeğe göre yaklaşık iki katı). Baskıda dolmasın diye harfler düz çubuk biçiminde, 4 üstten açık çizildi.
+- TCB884 gerçeğe yakın boyda (0,85 mm). 0,4 mm çizgiyle okunur en küçük oyma 2 mm kadar, yani gerçeğin üç katı olurdu; bu yüzden numara gövdeye oyulmadı, yalnız renkli dosyada.
 - Firma logosu yok.
 
 ## Yeniden üretme

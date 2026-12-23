@@ -105,37 +105,17 @@ oluk = union([
     yan_cizgi([(1.30, 1.92), (1.52, 1.92), (1.52, 2.12), (1.30, 2.12), (1.30, 1.92)]),
 ])
 oluk ^= kabuk
+# serit ve pervane uyarilarinin altinda oluk acilmaz: yazilar kesintisiz boyanir
+for s0, s1, z0, z1 in ((2.30, 2.50, 1.05, 2.35), (2.48, 2.92, 1.66, 2.07), (1.80, 2.32, 1.25, 1.68)):
+    oluk -= yan([(s0, z0), (s1, z0), (s1, z1), (s0, z1)], -60, 60)
 
-def harfler(h=2.3, t=.42, ara=.4):
-    """TCB884 icin cubuk harfler (mm): cizgi 0.42, ic bosluklar en az 0.4 (Arial bu boyda doluyor)"""
-    w, k, o = 1.3, .25, (h - t)/2
-    dik = lambda x0, y0, x1, y1: CrossSection.square([x1 - x0, y1 - y0]).translate([x0, y0])
-    pahli = cs([(k, 0), (w - k, 0), (w, k), (w, h - k), (w - k, h), (k, h), (0, h - k), (0, k)])
-    bel = cs([(w + .05, h/2 - .15), (w - .08, h/2), (w + .05, h/2 + .15)])
-    bosluk = dik(t, t, w - t, o) + dik(t, o + t, w - t, h - t)
-    sekiz = pahli - bel - cs([(-.05, h/2 - .15), (.08, h/2), (-.05, h/2 + .15)]) - bosluk
-    dort = (dik(1.08, 0, 1.5, h) + dik(0, .55, 1.5, .55 + t)
-            + cs([(0, .55), (t, .55), (t + .2, h), (.2, h)]))
-    sira = [(dik(0, h - t, w, h) + dik((w - t)/2, 0, (w + t)/2, h), w),
-            (pahli - dik(t, t, w + 1, h - t), w),
-            ((pahli + dik(0, 0, t, h) - bel - bosluk + dik(-.25, 0, t, t) + dik(-.25, h - t, t, h)).translate([.25, 0]), w + .25),
-            (sekiz, w), (sekiz, w), (dort, 1.5)]
-    c, x = CrossSection(), 0.0
-    for q, en in sira:
-        c += q.translate([x, 0])
-        x += en + ara
-    return c, x - ara
-
-
-def yazilar(pay=0.0):
-    """iki yanda disaridan duz okunan kuyruk numarasi"""
-    c, g = harfler()
-    if pay:
-        c = c.offset(pay, JoinType.Miter, 2.0)
-    q = c.extrude(30.0)
-    x, y, z = X(3.28), m_(.25), m_(1.50) - 1.15
-    return (xf(q, [[-1, 0, 0, x + g/2], [0, 0, 1, y], [0, 1, 0, z]])
-            + xf(q, [[1, 0, 0, x - g/2], [0, 0, -1, -y], [0, 1, 0, z]]))
+def iki_yan(c, sm, z):
+    """(0,0) ortali yazi; iki yanda (sm, z) noktasinda disaridan duz okunur"""
+    q = lambda d: d.translate([X(sm), m_(z)]).extrude(30.0).rotate([90, 0, 0])
+    x0, y0, x1, y1 = c.bounds()
+    d = c.translate([-(x0 + x1)/2, -(y0 + y1)/2])
+    sol = q(d.mirror([1, 0])).translate([0, 30 + m_(.25), 0])
+    return sol + q(d).translate([0, -m_(.25), 0])
 
 
 # ustte arkaya dogru iki kare havalandirma
@@ -146,10 +126,10 @@ UST_PALA = yan([(2.93, 1.98), (3.17, 1.98), (3.20, 2.33), (3.09, 2.33)], -0.48, 
 
 # kanada giren iki dil (iki yaridan yarisar)
 DIL = [[(3.68, ZB - .05), (4.38, ZB - .05), (4.38, ZB + .12), (4.34, ZB + .16), (3.68, ZB + .16)],
-       [(4.45, ZB - .05), (4.75, ZB - .05), (4.75, ZB + .12), (4.45, ZB + .12)]]
+       [(4.51, ZB - .05), (4.79, ZB - .05), (4.79, ZB + .12), (4.51, ZB + .12)]]
 DIL_M = union([yan(p, -1.1, 1.1) for p in DIL])
 
-GOVDE = GOV - oluk - MENFEZ - (yazilar() ^ (GOV - loft(ST, 0.3))) + KAMERA + PROB + DIREK + ALT + PALA + UST_PALA + DIL_M
+GOVDE = GOV - oluk - MENFEZ + KAMERA + PROB + DIREK + ALT + PALA + UST_PALA + DIL_M
 for c, r in LENS:
     GOVDE -= ball(c, r, 24)
 
@@ -349,14 +329,14 @@ STAB = stab()
 
 # ------------------------------------------------------------ pervane (3 pala)
 RP, TP = m_(1.15), 1.0
-RS = m_(0.295)
+RS = m_(0.31)
 
 
 def pervane(k):
     y = m_(YN)*k
     hub = cyl((XP0 + .001, y, ZP), (X(2.36), y, ZP), RS, seg=64)
     sp = union([cyl((X(a), y, ZP), (X(b), y, ZP), m_(ra), m_(rb), 48)
-                for a, b, ra, rb in ((2.36, 2.22, .26, .21), (2.22, 2.08, .21, .13), (2.08, 1.99, .13, .05))])
+                for a, b, ra, rb in ((2.36, 2.22, .31, .285), (2.22, 2.10, .285, .20), (2.10, 1.99, .20, .05))])
     # ince uzun, ucu geriye kivrik pala: (orta cizgi kaymasi, yaricap, veter)
     iz = [(0.0, 1.2, 1.0), (.10, 2.8, 1.35), (.18, 4.4, 1.45), (.05, 5.8, 1.30), (-.28, 6.9, 1.10), (-.62, RP - .25, .85),
           (-.80, RP, .55)]
@@ -426,7 +406,7 @@ CG = sum(c*v for c, v in tm)/sum(v for _, v in tm)
 S_CG = 6.25 - CG[0]/S
 
 # ayak: agirlik merkezinin altinda, govdeye giren dil
-AS = (round(S_CG - .36, 2), round(S_CG + .36, 2))
+AS = (4.31, 5.03)                            # dil, agirlik merkezine (s 4,67) ortali
 TAB_P = [(AS[0] + .06, .90), (AS[1] - .06, .90), (AS[1] - .06, 1.30), (AS[1] - .14, 1.38), (AS[0] + .06, 1.38)]
 TAB_M = yan(TAB_P, -1.0, 1.0)
 GOVDE -= yuva(P_(TAB_P), -1.0, 1.0, agiz=(2, m_(1.04), 1))
@@ -452,25 +432,42 @@ P = {"1_govde_sol": GL, "2_govde_sag": GR, "3_kanat": KANAT, "4_motor_kol_sol": 
 
 # ------------------------------------------------------------ boya
 GRI, ACIK, KOYU, SIYAH, BEYAZ, KIRMIZI, ANTRASIT = "gri", "acik", "koyu", "siyah", "beyaz", "kirmizi", "antrasit"
-JANT = "jant"
+KIZIL = "kizil"
 renkler = {GRI: (0.30, 0.34, 0.38), ACIK: (0.42, 0.45, 0.48), KOYU: (0.085, 0.095, 0.11), SIYAH: (0.012, 0.012, 0.014),
-           BEYAZ: (0.80, 0.81, 0.82), KIRMIZI: (0.55, 0.015, 0.012), ANTRASIT: (0.05, 0.055, 0.065), JANT: (0.20, 0.028, 0.022)}
+           BEYAZ: (0.80, 0.81, 0.82), KIRMIZI: (0.55, 0.015, 0.012), ANTRASIT: (0.05, 0.055, 0.065), KIZIL: (0.20, 0.028, 0.022)}
 
 
-dis_kabuk = GOV - loft(ST, 0.35)
-# pervane hizasi uyari seridi (kesikli) ve oklar
-serit = union([yan_cizgi([(2.34 + .02*i, 1.10 + .2*i), (2.36 + .02*i, 1.22 + .2*i)], .6) for i in range(6)])
-oklar = union([yan_cizgi([(2.04, z), (2.24, z)], .4) + yan([(1.96, z), (2.07, z + .05), (2.07, z - .05)], -60, 60)
-               for z in (1.46, 1.96)])
-isaret = (serit + oklar) ^ dis_kabuk
+dis_kabuk = loft(ST, -0.2) - loft(ST, 0.35)   # yuzeyle cakisik yuz kalmasin diye disa tasar
+# kuyruk numarasi ve pervane uyarilari (yalniz renk). Serit pervane duzleminde,
+# ustteki ok geriden, alttaki onden seridi gosterir.
+SS = 2.40
+
+
+def yazisi(metin, boy, sm, z, don=0, dar=1.0):
+    return iki_yan(yazi(metin, boy, .05)[0].scale([dar, 1]).rotate(don), sm, z)
+
+
+def ok(uc, z, yon):                         # yon=+1: ok burna bakar
+    govde_ = yan([(uc + .10*yon, z - .025), (uc + .34*yon, z - .025), (uc + .34*yon, z + .025), (uc + .10*yon, z + .025)], -60, 60)
+    return govde_ + yan([(uc, z), (uc + .12*yon, z + .065), (uc + .12*yon, z - .065)], -60, 60)
+
+
+numara = yazisi("TCB884", .85, 2.95, 1.55) ^ dis_kabuk
+serit = yan([(SS - .08, 1.10), (SS + .08, 1.10), (SS + .08, 2.28), (SS - .08, 2.28)], -60, 60) ^ dis_kabuk
+serit_yazi = yazisi("PROPELLER", .75, SS, 1.69, -90) ^ dis_kabuk
+isaret = ok(SS + .14, 1.86, 1) + ok(SS - .14, 1.46, -1)
+for metin, sm, z in (("TEHL\u0130KE", SS + .26, 2.01), ("DANGER", SS + .26, 1.72),
+                     ("TEHL\u0130KE", SS - .34, 1.61), ("DANGER", SS - .34, 1.32)):
+    isaret += yazisi(metin, .4, sm, z, dar=.85)
+isaret = (isaret ^ dis_kabuk) + serit
 ucgen = union([yan([(.95, 1.62), (1.20, 1.54), (1.20, 1.70)], -60, 60)]) ^ dis_kabuk
 kam_m = ball((XK, 0, ZK), RK + .3, 40) - box([-BUYUK, -BUYUK, m_(1.05)], [BUYUK, BUYUK, BUYUK])
 lens_m = union([ball(c, r + .25, 24) for c, r in LENS])
 lastik_b = cyl((XBT, -3, RBT), (XBT, 3, RBT), RBT + .1) - cyl((XBT, -4, RBT), (XBT, 4, RBT), RBT*.5)
 takim_b = box([X(1.85), -3, -1], [X(0.90), 3, m_(1.02)])
-govde_boya = [(GRI, None), (SIYAH, lens_m), (ACIK, kam_m), (KIRMIZI, isaret), (SIYAH, yazilar(.03)), (KOYU, ucgen), (SIYAH, box([X(6.58), -1.6, m_(1.6)], [X(6.30), 1.6, 40]) - loft(ST, .05))]
+govde_boya = [(GRI, None), (SIYAH, lens_m), (ACIK, kam_m), (BEYAZ, serit_yazi), (KIRMIZI, isaret), (SIYAH, numara), (KOYU, ucgen), (SIYAH, box([X(6.58), -1.6, m_(1.6)], [X(6.30), 1.6, 40]) - loft(ST, .05))]
 P_boya = {"1_govde_sol": govde_boya,
-          "2_govde_sag": govde_boya + [(SIYAH, lastik_b), (JANT, BT_GOBEK), (KOYU, takim_b)]}
+          "2_govde_sag": govde_boya + [(SIYAH, lastik_b), (BEYAZ, BT_GOBEK), (KOYU, takim_b)]}
 
 kanat_uc = box([-BUYUK, m_(YU) - .6, m_(ZB) + .9], [BUYUK, BUYUK, 60])
 kanat_uc += kanat_uc.mirror([0, 1, 0])
@@ -501,7 +498,7 @@ def boya_kol(k):
     # kokart: kolun dis yuzunde
     ry = y(m_(YI) + 1.0, m_(YI) + 6)
     halka = lambda r: cyl((X(6.55), ry[0], m_(1.80)), (X(6.55), ry[1], m_(1.80)), m_(r), seg=40)
-    return [(GRI, None), (SIYAH, lastik), (JANT, gobek ^ box([X(5.45), -BUYUK, -1], [X(4.65), BUYUK, m_(.62)])), (KOYU, takim), (SIYAH, agiz), (KOYU, egz), (JANT, egz_halka),
+    return [(GRI, None), (SIYAH, lastik), (BEYAZ, gobek ^ box([X(5.45), -BUYUK, -1], [X(4.65), BUYUK, m_(.62)])), (KOYU, takim), (SIYAH, agiz), (KOYU, egz), (KIZIL, egz_halka),
             (BEYAZ, ayyildiz), (KIRMIZI, al), (BEYAZ, halka(.10) - halka(.055)), (KIRMIZI, halka(.15))]
 
 
