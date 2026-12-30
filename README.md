@@ -1,5 +1,7 @@
 # AKSUNGUR 3D baskı maketi
 
+> **Baskı öncesi** · [Güncel parça ayarları ve 3MF dosyaları](BASKI.md). Aşağıdaki yön, destek veya kenarlık önerileri farklıysa güncel tabloyu kullanın.
+
 TUSAŞ AKSUNGUR insansız hava aracının 1:144 ölçekli durağan sergi maketi. Resmî ürün değildir, hobi amaçlı çizilmiştir. Yalnız dış görünüşü gösterir. Henüz basılıp denenmedi.
 
 Boyama Deniz Kuvvetleri'ndeki TCB884 kuyruk numaralı uçağın apron fotoğrafına göredir. Burundaki büyük kabarık bölüm uydu anteninin (SATCOM) radomudur, maket bu gövdeyi gösterir. Fotoğraflarda burnu farklı, antensiz bir gövdeye rastlamadım, o yüzden ikinci bir sürüm çizilmedi. Askılar boştur.
