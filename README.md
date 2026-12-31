@@ -57,7 +57,7 @@ Parts are already in print orientation inside the STL files; do not rotate them.
 
 ## Printing
 
-- FDM, 0.4 mm nozzle, 0.12 mm layers, 3 walls, 15% infill, no supports.
+- FDM, 0.4 mm nozzle, 0.12 mm layers, 3 walls, 15% infill, supports on only for `9_askilar`, off for all other parts ([BASKI.md](BASKI.md)).
 - The wing is 166.6 mm long. It fits the A1 mini (180 mm) and Ender-3 V3 SE beds.
 - The thinnest spots are around 1 mm (blades, antennas, wing tip). Lines are 0.4 mm; keep thin wall detection on.
 - The propellers, pylons and horizontal tail are small; use a brim.
@@ -184,7 +184,7 @@ Parçalar STL içinde baskı yönünde durur, döndürmeyin. Kuyruk kolları yan
 
 ## Baskı
 
-- FDM, 0,4 mm nozül, 0,12 mm katman, 3 duvar, %15 dolgu, destek yok.
+- FDM, 0,4 mm nozül, 0,12 mm katman, 3 duvar, %15 dolgu, destek yalnız `9_askilar` için açık, diğer parçalarda kapalı ([BASKI.md](BASKI.md)).
 - Kanat 166,6 mm uzunluğunda. A1 mini (180 mm) ve Ender-3 V3 SE tablasına sığar.
 - En ince yerler 1 mm civarında (pala, antenler, kanat ucu). Çizgiler 0,4 mm, ince duvar algılama açık olsun.
 - Pervaneler, askılar ve yatay kuyruk küçüktür, kenar eteği (brim) kullanın.
